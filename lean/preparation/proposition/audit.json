@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0、1、2 时分别得到 0、1、3。该三项也核对了指数与减一的先后顺序。",
+      "clause": "sequence-and-sign",
+      "conclusion": "有限性所计的是这一支的符合条件的下标。该数列严格递增，按值计与按下标计等价。",
+      "definitions": "底数在 Lean 中标为自然数 2，指数是 n，幂运算完成后减去常数 1。",
+      "dependencies": "依据 Er76d 印刷页 32 倒数第二段、Erdős Problems 936 的 #content、固定 Target.lean 第 6–7 行。",
+      "hypotheses": "原刊在相邻两处均印有 ±，已登记的题名与双语题面均明确选取指数数列的负号。",
+      "nonvacuity": "底数、指数与减一在 n=3 给出 7。自然数减法在所用尾部没有发生截断。",
+      "quantifiers": "每个下标 n 对应一个固定候选值 2 的 n 次幂减一，符号选择固定在整个数列上。",
+      "scope_and_credit": "Paul Erdős 的原刊同时列出指数与阶乘各两支。本题的等价性仅覆盖 2 的幂减一这一完整分支。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 对应 0，按题面正整数条件排除。所有 n≥1 的值都为正，原刊范围与自然数编码在尾部一致。",
+      "clause": "natural-index-domain",
+      "conclusion": "从正整数下标开始或从 0 开始至多改动一个下标，强幂数下标集的有限性相同。",
+      "definitions": "中文的非负整数与英文的 nonnegative integers 均对应 Lean 的 ℕ，包含 0。",
+      "dependencies": "依据冻结原稿第 13、35 行，Target.lean 第 4–6 行，以及自然数幂的基本单调性。",
+      "hypotheses": "阈值可由有限性决定并上调到至少 3，来自尾部写法而非关于序列的附加数论假设。",
+      "nonvacuity": "任取一个允许的 N 都有 n=N 可供检验，且其后还有无穷多个自然数下标。",
+      "quantifiers": "存在自然数阈值 N，此后对每个满足 N ≤ n 的自然数 n 验证同一个谓词。",
+      "scope_and_credit": "评审仅核对已登记的自然数指数域和正整数强幂数定义，固定上游使用相同的自然数指数域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 没有素因子，满足全称蕴涵。3 的素因子 3 的平方 9 不整除 3，故 3 不是强幂数。",
+      "clause": "prime-square-divisibility",
+      "conclusion": "尾部的 ¬ 作用于整个强幂数谓词。经典地展开后，每个尾部下标需要某个素因子的平方不整除。",
+      "definitions": "对正整数，素因子的指数至少为 2 等价于该素因子的平方整除。公式中的指数 2 作用在 p 上。",
+      "dependencies": "依据冻结稿第 13、35 行、Target.lean 第 6–7 行及 Formal Conjectures 固定版 Full.lean 第 27–31、54–59 行。",
+      "hypotheses": "n≥N≥3 给出严格正值。中英文均用每个素因子表达 p 必须是素数且整除该值。",
+      "nonvacuity": "强幂数条件允许大于二的奇次数，例如指数三。该条件也可由 n=3 时的素因子 7 使其失败。",
+      "quantifiers": "素数的全称量词位于每个下标内部。先要求 Nat.Prime p 和 p 整除该值，才要求平方整除。",
+      "scope_and_credit": "采用原刊所指的通常强幂数及索引的平方整除定义。上游定义作形式化参照，候选直接展开谓词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 的差异不改变无限性。n=1 的确为强幂数，n=2 时 3∣3 而 9∤3。",
+      "clause": "finite-prefix",
+      "conclusion": "增删至多三个下标不改变集合有限性。将任何已有的尾部阈值增大到至少 3 即满足冻结写法。",
+      "definitions": "按题面在 0 处排除值 0，在 1 处纳入值 1，在 2 处由 3 的平方整除失败而排除值 3。",
+      "dependencies": "依据冻结稿第 13、35 行、Target.lean 第 4–7 行及固定上游 Full.lean 第 46–59 行。",
+      "hypotheses": "单独考察 Lean 的平方整除公式，在值为 0 时，素数与其平方都整除 0，蕴涵为真。阈值避开该点。",
+      "nonvacuity": "n=3 的值为 7，符合正值条件并可检验素因子。该起点处在允许的尾部取值范围中。",
+      "quantifiers": "从满足 N ≥ 3 的阈值起应用全称量词，n=0、1、2 全部处在可剥离的有限前缀。",
+      "scope_and_credit": "参考形式化将 0 和 1 都视为 Powerful。冻结稿选用正整数定义，有限前缀计算给出向两边的等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值比较使用 N≤n，因而在由最大元构造阈值时加一。空集也有合法阈值。",
+      "clause": "finiteness",
+      "conclusion": "从该阈值得到的强幂数下标均小于 N，故有限。反向用有限集合给出的阈值建立冻结命题。",
+      "definitions": "在自然数上，集合有限等价于存在自然数阈值，使阈值及之后都不属于该集合。",
+      "dependencies": "依据 Er76d 印刷页 32 的有限性原句、冻结稿第 5、31 行、Target.lean 第 4–7 行及上游 936.lean 第 32–47 行。",
+      "hypotheses": "若符合条件的下标集有限且非空，取其最大元加一与 3 的较大者。若为空，取 3。",
+      "nonvacuity": "结论允许有限多个例外，所以 n=1 处的强幂数 1 与目标相容。阈值本身由存在量词绑定。",
+      "quantifiers": "量词顺序为存在统一阈值 N，然后对任意 n≥N 断言该值不满足强幂数谓词。",
+      "scope_and_credit": "原刊的有限性预期和固定上游的 atTop.Eventually 表述都对应同一结论。冻结目标未采用 abc 作为前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限小例，包括 n=1 的值 1，只在固定有限范围内成立，不能为任意下界提供见证。",
+      "clause": "negation",
+      "conclusion": "无上界的合格下标集是无限集，并反向否定任一拟定的统一阈值。这完整回答所选支的否定方向。",
+      "definitions": "等价地，对任意自然数下界 B 取 N=max(3,B)，得到一个至少为 B 的合格下标。",
+      "dependencies": "依据冻结稿第 43、47 行的价值说明、Target.lean 第 4–7 行的量词，以及自然数的有界有限性。",
+      "hypotheses": "在经典数学中对外层存在和尾部全称取反。n≥N≥3 保留所需正值和完整的平方整除条件。",
+      "nonvacuity": "一旦有任意大的合格下标，严格递增的 2^n−1 也给出任意大的不同强幂数值。",
+      "quantifiers": "否定后，对每个 N≥3 存在 n≥N，且同一个 n 的每个素因子都满足平方整除。",
+      "scope_and_credit": "这是该支无条件命题的否定。CrowdMath 的条件方法证明 abc 蕴含正向有限性。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2f376ac624dccfff66dbc6b495564c5dce76adda00823a0596d7ee27913cf33",
+  "repository": "lean4human/L4H-20261214-223210-27BC-PowerfulPowersOfTwoMinusOneAreFinite",
+  "reviewer_operation": "site-review-8puFxE1qAdx432eKs9DDrqtYIapL9B64V_CLOjTCl3A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印刷页 32 在 Q_r(2^n±1) 与 Q_r(n!±1) 之后提出有限性预期，Erdős Problems 936 把四支的有限性显式列出。固定上游第 43–47 行单列 2^n−1。对 n≥3 的正值，冻结 Lean 的全称平方整除判据与原刊强幂数含义相同。有限集允许取 N=3（空集）或 N=max(3,1+max S)（非空集）。冻结目标反过来使合格下标集包含于 {0,…,N−1}。前三个下标和 0 的定义差异均只涉及有限集合。经典否定给出对每个 N≥3 存在 n≥N，且该值的每个素因子均平方整除，因此与该支有无穷多个强幂数下标完全等价。",
+  "source_digest": "be2510c69e6131c893124d5187e32424d8810a9e6ee9df9363bcc22c93bcab65",
+  "target_id": "proposition"
+}
