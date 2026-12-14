@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-223210-27BC-PowerfulPowersOfTwoMinusOneAreFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "efbce28d03f78ae03c9b045fcb93a348f1abd4905ef47da9b06110671741ae3e",
+      "source": {
+        "revision": "6523f9355362a4eb947bc1fca168e4911c9f8ca7",
+        "path": "README.md",
+        "sha256": "f550f8db642f0ed184fe276c229b1a943d377061c8da58a27b1a5f9fffb24ce2",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for powers of two minus one.",
+        "prior_credit": "P. A. CrowdMath’s Theorem 2.3 under the abc conjecture treats positive shifts. The same radical bound applied to a power of two minus one plus one gives this branch conditionally. The Formal Conjectures authors recorded the finiteness statement in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there only finitely many indices $n$ for which $2^n-1$ is a powerful positive integer?",
+          "title": "Finiteness of powerful values among powers of two minus one (Erdős Problem 936)",
+          "value": "The target captures whether the indices yielding powerful values among powers of two minus one form a finite set. Its negation asserts powerful values at arbitrarily large indices."
+        },
+        "zh": {
+          "statement": "使 $2^n-1$ 成为强幂数的下标 $n$ 是否只有有限多个？",
+          "title": "二的幂减一中强幂数的有限性（Erdős 第 936 题）",
+          "value": "该目标刻画二的幂减一产生强幂数的下标是否有限。其否定断言任意大的下界以上仍有下标产生强幂数。"
+        }
+      }
+    }
+  }
 }
